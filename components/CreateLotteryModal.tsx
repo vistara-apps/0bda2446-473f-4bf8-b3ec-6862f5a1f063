@@ -8,6 +8,7 @@ import { LOTTERY_THEMES } from '@/lib/constants';
 interface CreateLotteryModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onCreateLottery?: (lotteryData: any) => Promise<void>;
 }
 
 interface LotteryFormData {
@@ -21,7 +22,7 @@ interface LotteryFormData {
   duration: string;
 }
 
-export function CreateLotteryModal({ isOpen, onClose }: CreateLotteryModalProps) {
+export function CreateLotteryModal({ isOpen, onClose, onCreateLottery }: CreateLotteryModalProps) {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState<LotteryFormData>({
     themeName: '',
@@ -43,13 +44,28 @@ export function CreateLotteryModal({ isOpen, onClose }: CreateLotteryModalProps)
   };
 
   const handleCreateLottery = async () => {
+    if (!onCreateLottery) {
+      console.error('onCreateLottery prop is required');
+      return;
+    }
+
     setIsCreating(true);
     try {
-      // Simulate lottery creation
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      console.log('Creating lottery with data:', formData);
-      onClose();
-      setStep(1);
+      const lotteryData = {
+        themeName: formData.themeName,
+        themeDescription: formData.themeDescription,
+        entryFee: formData.entryFee,
+        prizeType: formData.prizeType === 'eth' ? 0 : 1, // 0 for ETH, 1 for NFT
+        prizeTokenAddress: formData.prizeType === 'nft' ? '0x...' : '', // NFT contract address
+        prizeTokenId: formData.prizeType === 'nft' ? '1' : '', // NFT token ID
+        prizeAmount: formData.prizeAmount,
+        maxParticipants: parseInt(formData.maxParticipants),
+        duration: parseInt(formData.duration),
+      };
+
+      await onCreateLottery(lotteryData);
+
+      // Reset form and close modal
       setFormData({
         themeName: '',
         themeDescription: '',
@@ -60,8 +76,11 @@ export function CreateLotteryModal({ isOpen, onClose }: CreateLotteryModalProps)
         maxParticipants: '',
         duration: '7',
       });
+      setStep(1);
+      onClose();
     } catch (error) {
       console.error('Error creating lottery:', error);
+      // Error handling is done in the parent component
     } finally {
       setIsCreating(false);
     }
