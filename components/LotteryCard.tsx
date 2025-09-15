@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Lottery } from '@/lib/types';
-import { formatEth, formatTimeRemaining, cn } from '@/lib/utils';
+import { Lottery } from '../lib/types';
+import { formatEth, formatTimeRemaining, cn } from '../lib/utils';
 import { Clock, Users, Trophy, Zap } from 'lucide-react';
 
 interface LotteryCardProps {

@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from '@/lib/utils';
+import { cn } from '../lib/utils';
 import { TrendingUp, Grid3X3, User, Palette, Star } from 'lucide-react';
 
 interface SidebarProps {

@@ -1,7 +1,7 @@
 'use client';
 
-import { LotteryTheme } from '@/lib/types';
-import { cn } from '@/lib/utils';
+import { LotteryTheme } from '../lib/types';
+import { cn } from '../lib/utils';
 import { TrendingUp } from 'lucide-react';
 
 interface ThemeCardProps {

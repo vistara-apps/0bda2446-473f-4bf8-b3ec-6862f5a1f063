@@ -1,6 +1,6 @@
 'use client';
 
-import { SAMPLE_LOTTERIES, LOTTERY_THEMES } from '@/lib/constants';
+import { SAMPLE_LOTTERIES, LOTTERY_THEMES } from '../lib/constants';
 import { LotteryCard } from './LotteryCard';
 import { ThemeCard } from './ThemeCard';
 
