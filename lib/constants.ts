@@ -1,0 +1,117 @@
+import { LotteryTheme } from './types';
+
+export const LOTTERY_THEMES: LotteryTheme[] = [
+  {
+    id: 'space',
+    name: 'Space Adventure',
+    description: 'Explore the cosmos with space-themed lotteries',
+    icon: '🚀',
+    color: 'from-blue-500 to-purple-600',
+    popularity: 95,
+  },
+  {
+    id: 'gaming',
+    name: 'Retro Gaming',
+    description: 'Classic gaming nostalgia meets modern blockchain',
+    icon: '🎮',
+    color: 'from-green-500 to-blue-500',
+    popularity: 88,
+  },
+  {
+    id: 'art',
+    name: 'Digital Art',
+    description: 'Win exclusive NFT artworks and collectibles',
+    icon: '🎨',
+    color: 'from-pink-500 to-rose-500',
+    popularity: 82,
+  },
+  {
+    id: 'music',
+    name: 'Music & Beats',
+    description: 'Rhythm-based lotteries for music lovers',
+    icon: '🎵',
+    color: 'from-purple-500 to-indigo-500',
+    popularity: 76,
+  },
+  {
+    id: 'sports',
+    name: 'Sports Champions',
+    description: 'Athletic competitions and sports memorabilia',
+    icon: '⚽',
+    color: 'from-orange-500 to-red-500',
+    popularity: 71,
+  },
+  {
+    id: 'nature',
+    name: 'Nature & Wildlife',
+    description: 'Environmental themes and conservation prizes',
+    icon: '🌿',
+    color: 'from-green-400 to-emerald-500',
+    popularity: 65,
+  },
+];
+
+export const SAMPLE_LOTTERIES = [
+  {
+    lotteryId: 'lottery_1',
+    creatorId: 'user_1',
+    themeName: 'Cosmic Treasure Hunt',
+    themeDescription: 'Journey through the stars to win exclusive space NFTs',
+    rules: {
+      entryFee: '0.01',
+      maxParticipants: 100,
+      drawMechanism: 'random' as const,
+    },
+    prizeStructure: {
+      type: 'eth' as const,
+      amount: '0.5',
+      description: '0.5 ETH + Rare Space NFT',
+    },
+    startDate: new Date('2024-01-15'),
+    endDate: new Date('2024-01-22'),
+    status: 'open' as const,
+    entryCount: 67,
+    maxEntries: 100,
+  },
+  {
+    lotteryId: 'lottery_2',
+    creatorId: 'user_2',
+    themeName: 'Pixel Art Legends',
+    themeDescription: 'Classic 8-bit gaming meets modern rewards',
+    rules: {
+      entryFee: '0.005',
+      maxParticipants: 50,
+      drawMechanism: 'random' as const,
+    },
+    prizeStructure: {
+      type: 'nft' as const,
+      description: 'Legendary Pixel Warrior NFT Collection',
+    },
+    startDate: new Date('2024-01-10'),
+    endDate: new Date('2024-01-20'),
+    status: 'open' as const,
+    entryCount: 23,
+    maxEntries: 50,
+  },
+  {
+    lotteryId: 'lottery_3',
+    creatorId: 'user_3',
+    themeName: 'Digital Renaissance',
+    themeDescription: 'Win masterpiece digital artworks from emerging artists',
+    rules: {
+      entryFee: '0.02',
+      maxParticipants: 25,
+      drawMechanism: 'random' as const,
+    },
+    prizeStructure: {
+      type: 'eth' as const,
+      amount: '0.3',
+      description: '0.3 ETH + Exclusive Art NFT',
+    },
+    startDate: new Date('2024-01-12'),
+    endDate: new Date('2024-01-19'),
+    status: 'open' as const,
+    entryCount: 18,
+    maxEntries: 25,
+  },
+];
