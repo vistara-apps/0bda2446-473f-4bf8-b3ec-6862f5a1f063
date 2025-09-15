@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { X, Calendar, DollarSign, Trophy, Users } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { LOTTERY_THEMES } from '@/lib/constants';
+import { cn } from '../lib/utils';
+import { LOTTERY_THEMES } from '../lib/constants';
 
 interface CreateLotteryModalProps {
   isOpen: boolean;
