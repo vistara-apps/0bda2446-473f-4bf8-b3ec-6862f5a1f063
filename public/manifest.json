@@ -19,7 +19,13 @@
       "https://fairdraw.app/screenshot3.png"
     ],
     "primaryCategory": "gaming",
-    "tags": ["lottery", "blockchain", "gaming", "prizes", "themes"],
+    "tags": [
+      "lottery",
+      "blockchain",
+      "gaming",
+      "prizes",
+      "themes"
+    ],
     "heroImageUrl": "https://fairdraw.app/hero.png",
     "tagline": "Thematic Blockchain-Verified Lotteries, Crafted by You",
     "ogTitle": "FairDraw - Blockchain Lotteries",
